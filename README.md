@@ -43,7 +43,7 @@ Tarayıcıdan `http://127.0.0.1:4173` adresini açın.
 
 ## Kalıcı ve ücretsiz yayınlama
 
-Uygulama GitHub Pages üzerinde ücretsiz yayımlanır. Depo ayarlarında **Pages → Build and deployment → Source → GitHub Actions** seçilince `main` dalına her gönderim otomatik yayınlanır.
+Uygulamayı GitHub Pages üzerinde ücretsiz yayımlamak için depo ayarlarında **Pages → Build and deployment → Source → Deploy from a branch** seçin; branch olarak `main`, klasör olarak `/ (root)` belirleyip kaydedin.
 
 Yayın adresi: `https://talatayaz.github.io/Talat-muhasebe/`
 
