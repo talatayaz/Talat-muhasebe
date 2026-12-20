@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12372a" />
+    <title>Cüzdan — Kişisel Muhasebe</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2312372a%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22white%22 font-family=%22serif%22>C</text></svg>" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css?v=12" />
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5h14a2 2 0 0 1 2 2v9H5a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2h12v4" /><path d="M20 11h-5a2 2 0 0 0 0 4h5M15 13h.01" /></svg>
+        </div>
+        <span>Cüzdan</span>
+      </div>
+
+      <nav class="nav" aria-label="Ana menü">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7v10.5h-17z" /><path d="M9 20.5v-7h6v7" /></svg></span><span>Genel Bakış</span></button>
+        <button class="nav-item" data-view="transactions"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h13m0 0-4-4m4 4-4 4M17 17H4m0 0 4-4m-4 4 4 4" /></svg></span><span>İşlemler</span></button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11m5 9V5m5 15v-7m5 7V3" /></svg></span><span>Raporlar</span></button>
+        <button class="nav-item" data-view="portfolio"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 21 8v8l-9 5.2L3 16V8z" /><path d="m3.5 8.3 8.5 5 8.5-5M12 13.3v7.5" /></svg></span><span>Yatırım Portföyü</span></button>
+        <button class="nav-item" data-view="vehicle"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 11 1.8-5h10.4l1.8 5 2 2v5h-2v-2H5v2H3v-5z" /><path d="M6.8 6 5 11h14l-1.8-5M6.5 14h.01M17.5 14h.01" /></svg></span><span>Araç & Kilometre</span></button>
+        <button class="nav-item" data-view="sessions"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg></span><span>Çalışma Oturumları</span></button>
+        <button class="nav-item" data-view="budgets"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5h16v14H4zM4 6.5l2-3h12l2 3" /><path d="M15 13.5h5M16 13.5a1 1 0 1 0 0 .01" /></svg></span><span>Bütçe & Abonelik</span></button>
+        <button class="nav-item" data-view="goals"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg></span><span>Birikim Hedefleri</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" id="settingsButton"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" /></svg></span><span>Ayarlar</span></button>
+        <button class="profile">
+          <span class="avatar">TA</span>
+          <span class="profile-copy"><strong>Kişisel hesap</strong><small>Yerel profil</small></span>
+          <span>•••</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Menüyü aç">☰</button>
+        <div>
+          <p class="eyebrow" id="todayLabel"></p>
+          <h1 id="pageTitle">Genel Bakış</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="searchButton" aria-label="Ara">⌕</button>
+          <button class="primary-button" id="addTransactionButton"><span>＋</span> İşlem ekle</button>
+        </div>
+      </header>
+
+      <div class="content" id="appContent"></div>
+    </main>
+
+    <dialog id="transactionDialog">
+      <form method="dialog" id="transactionForm">
+        <div class="dialog-header">
+          <div>
+            <p class="eyebrow">Yeni kayıt</p>
+            <h2>İşlem ekle</h2>
+          </div>
+          <button class="close-button" id="transactionCloseButton" type="button" aria-label="Kapat">×</button>
+        </div>
+
+        <div class="type-toggle" role="radiogroup" aria-label="İşlem türü">
+          <label><input type="radio" name="type" value="income" checked /><span>Gelir</span></label>
+          <label><input type="radio" name="type" value="expense" /><span>Gider</span></label>
+        </div>
+
+        <div class="form-grid">
+          <label class="field"><span>Tutar</span><div class="money-input"><b>$</b><input id="amountInput" name="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required /></div></label>
+          <label class="field"><span>Tarih</span><input name="date" type="date" required /></label>
+          <label class="field"><span>Kaynak / Kategori</span><select name="category" id="categoryInput" required></select></label>
+          <label class="field"><span>Ödeme yöntemi</span><select name="payment"><option>Bankacılık</option><option>Nakit</option><option>Kredi kartı</option><option>Diğer</option></select></label>
+        </div>
+        <label class="field"><span>Açıklama</span><input name="description" type="text" placeholder="Örn. akşam yoğunluğu" /></label>
+        <div class="form-grid">
+          <label class="field"><span>Araç kilometresi (km)</span><input name="mileage" type="number" min="0" step="0.1" placeholder="0" /></label>
+          <label class="field"><span>Makbuz görseli</span><input name="receipt" type="file" accept="image/*" /></label>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="secondary-button" type="button" id="transactionCancelButton">İptal</button>
+          <button class="primary-button" id="saveTransaction" value="default">Kaydet</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="goalDialog">
+      <form method="dialog" id="goalForm">
+        <div class="dialog-header">
+          <div><p class="eyebrow">Birikim planı</p><h2>Yeni hedef</h2></div>
+          <button class="close-button" id="goalCloseButton" type="button" aria-label="Kapat">×</button>
+        </div>
+        <div class="form-grid">
+          <label class="field"><span>Hedef adı</span><input name="name" required placeholder="Acil fon" /></label>
+          <label class="field"><span>Hedef tutar</span><div class="money-input"><b>$</b><input name="target" type="number" min="1" step="1" required /></div></label>
+          <label class="field"><span>Şu an birikmiş</span><div class="money-input"><b>$</b><input name="saved" type="number" min="0" step="1" value="0" /></div></label>
+          <label class="field"><span>Hedef tarih</span><input name="dueDate" type="date" /></label>
+        </div>
+        <div class="dialog-actions">
+          <button class="secondary-button" type="button" id="goalCancelButton">İptal</button>
+          <button class="primary-button" value="default">Hedef oluştur</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="categoryDialog">
+      <form method="dialog" id="categoryForm">
+        <div class="dialog-header">
+          <div><p class="eyebrow">Kategori yönetimi</p><h2>Gider kategorileri</h2></div>
+          <button class="close-button" id="categoryCloseIcon" type="button" aria-label="Kapat">×</button>
+        </div>
+        <div class="category-manager">
+          <div id="categoryList"></div>
+          <label class="field"><span>Yeni gider kalemi</span><input name="categoryName" type="text" maxlength="40" placeholder="Örn. Çocuk bakım" /></label>
+        </div>
+        <div class="backup-tools">
+          <button class="secondary-button" id="exportBackupButton" type="button">Yedek indir</button>
+          <button class="secondary-button" id="importBackupButton" type="button">Yedek yükle</button>
+          <button class="secondary-button" id="pinSettingsButton" type="button">PIN ayarla</button>
+          <input id="backupFileInput" type="file" accept=".json,application/json" hidden />
+        </div>
+        <label class="field tax-field"><span>Vergi rezervi oranı (%)</span><input id="taxRateInput" type="number" min="0" max="100" step="1" value="25" /></label>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="categoryCloseButtonBottom" type="button">Kapat</button>
+          <button class="primary-button" id="addCategoryButton" value="default">Kategori ekle</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="vehicleDialog">
+      <form method="dialog" id="vehicleForm">
+        <div class="dialog-header"><div><p class="eyebrow">Araç kaydı</p><h2>Kilometre ekle</h2></div><button class="close-button" type="button" id="vehicleClose">×</button></div>
+        <div class="form-grid">
+          <label class="field"><span>Tarih</span><input name="date" type="date" required /></label>
+          <label class="field"><span>Kilometre (km)</span><input name="kilometers" type="number" min="0.1" step="0.1" required /></label>
+          <label class="field"><span>Araç tipi</span><select name="vehicle"><option>Kişisel araç</option><option>Kiralık araç</option></select></label>
+          <label class="field"><span>Gider türü</span><select name="purpose"><option>İş</option><option>Kişisel</option><option>Karışık</option></select></label>
+        </div>
+        <label class="field"><span>Açıklama</span><input name="description" type="text" placeholder="Örn. havaalanı turları" /></label>
+        <div class="dialog-actions"><button class="secondary-button" type="button" id="vehicleCancel">İptal</button><button class="primary-button" value="default">Kaydet</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="sessionDialog">
+      <form method="dialog" id="sessionForm">
+        <div class="dialog-header"><div><p class="eyebrow">Çalışma kaydı</p><h2>Oturum ekle</h2></div><button class="close-button" type="button" id="sessionClose">×</button></div>
+        <div class="form-grid">
+          <label class="field"><span>Tarih</span><input name="date" type="date" required /></label>
+          <label class="field"><span>Platform</span><select name="platform"><option>Uber</option><option>Lyft</option><option>Amazon Flex</option><option>Diğer</option></select></label>
+          <label class="field"><span>Başlangıç</span><input name="start" type="time" required /></label>
+          <label class="field"><span>Bitiş</span><input name="end" type="time" required /></label>
+          <label class="field"><span>Brüt kazanç</span><div class="money-input"><b>$</b><input name="earnings" type="number" min="0" step="0.01" required /></div></label>
+          <label class="field"><span>Kilometre (km)</span><input name="kilometers" type="number" min="0" step="0.1" /></label>
+        </div>
+        <div class="dialog-actions"><button class="secondary-button" type="button" id="sessionCancel">İptal</button><button class="primary-button" value="default">Kaydet</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="budgetDialog">
+      <form method="dialog" id="budgetForm">
+        <div class="dialog-header"><div><p class="eyebrow">Aylık kontrol</p><h2>Bütçe ekle</h2></div><button class="close-button" type="button" id="budgetClose">×</button></div>
+        <div class="form-grid">
+          <label class="field"><span>Kategori</span><select name="category" id="budgetCategory"></select></label>
+          <label class="field"><span>Aylık limit</span><div class="money-input"><b>$</b><input name="limit" type="number" min="1" step="1" required /></div></label>
+        </div>
+        <div class="dialog-actions"><button class="secondary-button" type="button" id="budgetCancel">İptal</button><button class="primary-button" value="default">Kaydet</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="subscriptionDialog">
+      <form method="dialog" id="subscriptionForm">
+        <div class="dialog-header"><div><p class="eyebrow">Tekrarlayan gider</p><h2>Abonelik ekle</h2></div><button class="close-button" type="button" id="subscriptionClose">×</button></div>
+        <div class="form-grid">
+          <label class="field"><span>Adı</span><input name="name" required placeholder="Telefon faturası" /></label>
+          <label class="field"><span>Aylık tutar</span><div class="money-input"><b>$</b><input name="amount" type="number" min="0.01" step="0.01" required /></div></label>
+          <label class="field"><span>Son ödeme tarihi</span><input name="date" type="date" required /></label>
+          <label class="field"><span>Kategori</span><select name="category" id="subscriptionCategory"></select></label>
+        </div>
+        <div class="dialog-actions"><button class="secondary-button" type="button" id="subscriptionCancel">İptal</button><button class="primary-button" value="default">Kaydet</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="pinDialog">
+      <form method="dialog" id="pinForm">
+        <div class="dialog-header"><div><p class="eyebrow">Uygulama güvenliği</p><h2>PIN ayarla</h2></div><button class="close-button" type="button" id="pinClose">×</button></div>
+        <label class="field"><span>4 haneli PIN</span><input name="pin" type="password" inputmode="numeric" minlength="4" maxlength="4" pattern="[0-9]{4}" placeholder="••••" /></label>
+        <p class="summary-note">PIN’i boş bırakarak kilidi kaldırabilirsiniz.</p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" id="pinCancel">İptal</button><button class="primary-button" value="default">Kaydet</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="unlockDialog">
+      <form method="dialog" id="unlockForm">
+        <div class="dialog-header"><div><p class="eyebrow">Cüzdan kilitli</p><h2>PIN girin</h2></div></div>
+        <label class="field"><span>4 haneli PIN</span><input name="pin" type="password" inputmode="numeric" minlength="4" maxlength="4" pattern="[0-9]{4}" required /></label>
+        <div class="dialog-actions"><button class="primary-button" value="default">Kilidi aç</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="investmentDialog">
+      <form method="dialog" id="investmentForm">
+        <div class="dialog-header">
+          <div><p class="eyebrow">Yatırım kaydı</p><h2 id="investmentTitle">Portföye ekle</h2></div>
+          <button class="close-button" id="investmentClose" type="button" aria-label="Kapat">×</button>
+        </div>
+        <div class="type-toggle" role="radiogroup" aria-label="Alış veya satış">
+          <label><input type="radio" name="side" value="buy" checked /><span>Alış</span></label>
+          <label><input type="radio" name="side" value="sell" /><span>Satış</span></label>
+        </div>
+        <div class="form-grid">
+          <label class="field"><span>Varlık</span><select name="symbol" id="investmentSymbol">
+            <option value="XAU">Altın · gram</option><option value="XAG">Gümüş · gram</option>
+            <option value="USD">ABD Doları · USD</option><option value="EUR">Euro · EUR</option>
+            <option value="GBP">İngiliz Sterlini · GBP</option><option value="TRY">Türk Lirası · TRY</option>
+          </select></label>
+          <label class="field"><span>Tarih</span><input name="date" type="date" required /></label>
+          <label class="field"><span>Miktar (<span id="investmentUnit">gram</span>)</span><input name="quantity" type="number" min="0.0001" step="0.0001" required /></label>
+          <label class="field"><span>Birim fiyatı (TRY)</span><input name="unitPriceTry" type="number" min="0.0001" step="0.0001" required /></label>
+          <label class="field"><span>Komisyon (CAD)</span><div class="money-input"><b>$</b><input name="feeCad" type="number" min="0" step="0.01" value="0" /></div></label>
+        </div>
+        <div class="investment-estimate" id="investmentEstimate">Tahmini tutar: —</div>
+        <p class="summary-note">Fiyatlar TRY cinsindendir. Otomatik spot fiyatlar yalnızca tahmindir; gerçek alış/satış fiyatınızı ve komisyonu girin.</p>
+        <div class="dialog-actions">
+          <button class="secondary-button" type="button" id="investmentCancel">İptal</button>
+          <button class="primary-button" value="default">Kaydet</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="quotesDialog">
+      <form method="dialog" id="quotesForm">
+        <div class="dialog-header"><div><p class="eyebrow">Portföy değerleme</p><h2>Referans fiyatları</h2></div><button class="close-button" id="quotesClose" type="button" aria-label="Kapat">×</button></div>
+        <p class="summary-note quote-form-note">Otomatik fiyatlar dolu gelir. Dilerseniz bankanızın veya kuyumcunuzun alış/satış fiyatını girerek değerlemeyi kişiselleştirin.</p>
+        <div class="form-grid">
+          <label class="field"><span>CAD / TRY</span><input name="CADTRY" type="number" min="0.0001" step="0.0001" /></label>
+          <label class="field"><span>USD / TRY</span><input name="USDTRY" type="number" min="0.0001" step="0.0001" /></label>
+          <label class="field"><span>EUR / TRY</span><input name="EURTRY" type="number" min="0.0001" step="0.0001" /></label>
+          <label class="field"><span>GBP / TRY</span><input name="GBPTRY" type="number" min="0.0001" step="0.0001" /></label>
+          <label class="field"><span>Altın / gram TRY</span><input name="XAUtry" type="number" min="0.0001" step="0.0001" /></label>
+          <label class="field"><span>Gümüş / gram TRY</span><input name="XAGtry" type="number" min="0.0001" step="0.0001" /></label>
+        </div>
+        <div class="dialog-actions"><button class="secondary-button" type="button" id="quotesCancel">İptal</button><button class="primary-button" value="default">Fiyatları kaydet</button></div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="./app.js?v=12"></script>
+  </body>
+</html>

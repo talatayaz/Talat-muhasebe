@@ -1,0 +1,9 @@
+{
+  "name": "Cüzdan Kişisel Muhasebe",
+  "short_name": "Cüzdan",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f6",
+  "theme_color": "#12372a",
+  "icons": []
+}
